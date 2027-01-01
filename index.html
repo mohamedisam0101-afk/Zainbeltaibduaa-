@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صدقة جارية - زينب الطيب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f5;
+            --card-bg: #ffffff;
+            --primary: #2d5a4c;
+            --primary-hover: #214439;
+            --accent: #c5a059;
+            --text-main: #2c3531;
+            --text-muted: #5f6f68;
+            --border-color: #e1e8e4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding-bottom: 48px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1c3b31 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 4px solid var(--accent);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        header h1 {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: #fdfbf7;
+        }
+
+        header p {
+            font-size: 1.05rem;
+            opacity: 0.94;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 780px;
+            margin: -20px auto 0;
+            padding: 0 16px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border-color);
+        }
+
+        .card-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.55rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+            text-align: center;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        /* المسبحة الإلكترونية */
+        .tasbih-box {
+            text-align: center;
+        }
+
+        .zekr-select {
+            width: 100%;
+            max-width: 380px;
+            padding: 10px 14px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.05rem;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            background-color: #fafcfb;
+            outline: none;
+        }
+
+        .counter-display {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 10px 0 20px;
+        }
+
+        .btn-tasbih {
+            background-color: var(--primary);
+            color: #fff;
+            border: none;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(45, 90, 76, 0.25);
+            transition: transform 0.1s ease, background-color 0.2s;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-tasbih:active {
+            transform: scale(0.94);
+            background-color: var(--primary-hover);
+        }
+
+        .tasbih-actions {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 8px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #eef3f0;
+            color: var(--primary);
+        }
+
+        /* تبويب أذكار الصباح والمساء */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            max-width: 220px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: #fafcfb;
+            color: var(--text-main);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .zekr-item {
+            background: #fafcfb;
+            border-right: 4px solid var(--accent);
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+        }
+
+        .zekr-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.32rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            line-height: 1.9;
+        }
+
+        .zekr-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .zekr-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn-small {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .btn-small.done {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* نموذج طلب الدعاء */
+        .dua-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .dua-input,
+        .dua-textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            color: var(--text-main);
+            background: #fafcfb;
+            outline: none;
+        }
+
+        .dua-textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 10px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            align-self: flex-start;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .dua-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .dua-entry {
+            background: #fafcfb;
+            border: 1px solid var(--border-color);
+            border-right: 4px solid var(--primary);
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+
+        .dua-entry-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .share-section {
+            text-align: center;
+        }
+
+        .btn-share {
+            background-color: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(197, 160, 89, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>صدقة جارية عن روح زينب الطيب</h1>
+        <p>اللهم اغفر لزينب الطيب وارحمها، وعافها واعفُ عنها، وأكرم نزلها، ووسع مدخلها، واجعل قبرها روضة من رياض الجنة، واغفر لجميع أموات المسلمين.</p>
+    </header>
+
+    <div class="container">
+
+        <!-- المسبحة الإلكترونية -->
+        <section class="card tasbih-box">
+            <h2 class="card-title">المسبحة الإلكترونية</h2>
+            <select id="zekrSelect" class="zekr-select" onchange="changeZekr()">
+                <option value="سبحان الله وبحمده">سبحان الله وبحمده</option>
+                <option value="أستغفر الله العظيم وأتوب إليه">أستغفر الله العظيم وأتوب إليه</option>
+                <option value="لا إله إلا الله وحده لا شريك له">لا إله إلا الله وحده لا شريك له</option>
+                <option value="اللهم صل وسلم على نبينا محمد">اللهم صل وسلم على نبينا محمد</option>
+                <option value="الحمد لله رب العالمين">الحمد لله رب العالمين</option>
+                <option value="لا حول ولا قوة إلا بالله">لا حول ولا قوة إلا بالله</option>
+            </select>
+
+            <div class="counter-display" id="counter">0</div>
+            <button class="btn-tasbih" onclick="incrementCounter()">اضغط للتسبيح</button>
+
+            <div class="tasbih-actions">
+                <button class="btn-secondary" onclick="resetCounter()">تصفير العداد</button>
+                <span style="align-self: center; font-size: 0.92rem; color: var(--text-muted);">
+                    الإجمالي المحفوظ: <strong id="totalCounter">0</strong>
+                </span>
+            </div>
+        </section>
+
+        <!-- أذكار الصباح والمساء -->
+        <section class="card">
+            <h2 class="card-title">أذكار الصباح والمساء</h2>
+            <div class="tabs">
+                <button class="tab-btn active" id="tabMorning" onclick="switchTab('morning')">أذكار الصباح</button>
+                <button class="tab-btn" id="tabEvening" onclick="switchTab('evening')">أذكار المساء</button>
+            </div>
+            <div id="adhkarContainer"></div>
+        </section>
+
+        <!-- طلب دعاء للمتوفية زينب الطيب -->
+        <section class="card">
+            <h2 class="card-title">طلب دعاء للمتوفية زينب الطيب</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 12px; text-align: center;">
+                اكتب دعاءً لزينب الطيب ليُحفظ في جهازك، ويمكنك نسخه وإرساله في مجموعات العائلة والأصدقاء.
+            </p>
+            <form class="dua-form" onsubmit="addDua(event)">
+                <input id="duaSender" class="dua-input" type="text" maxlength="60" placeholder="اسمك (اختياري، مثل: صديق العائلة)">
+                <textarea id="duaText" class="dua-textarea" required maxlength="350" placeholder="اكتب دعاءً لزينب الطيب... مثال: اللهم آنس وحشتها واغفر لها وارحمها."></textarea>
+                <button class="btn-primary" type="submit">إضافة الدعاء</button>
+            </form>
+            <div class="dua-list" id="duaList"></div>
+        </section>
+
+        <!-- المشاركة -->
+        <section class="card share-section">
+            <h2 class="card-title">انشر الرابط ليعم الأجر</h2>
+            <p style="margin-bottom: 16px; color: var(--text-muted);">الدال على الخير كفاعله، شارك صفحة زينب الطيب مع من تحب.</p>
+            <button class="btn-share" onclick="sharePage()">مشاركة الصفحة</button>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>رحم الله زينب الطيب وأسكنها فسيح جناته، وجعل هذا العمل خالصاً لوجهه الكريم.</p>
+    </footer>
+
+    <script>
+        const ADHKAR = {
+            morning: [
+                {
+                    text: 'أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',
+                    repeat: 1,
+                    note: 'مرة واحدة'
+                },
+                {
+                    text: 'اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.',
+                    repeat: 1,
+                    note: 'مرة واحدة'
+                },
+                {
+                    text: 'اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت.',
+                    repeat: 1,
+                    note: 'سيد الاستغفار'
+                },
+                {
+                    text: 'رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً.',
+                    repeat: 3,
+                    note: '٣ مرات'
+                },
+                {
+                    text: 'سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته.',
+                    repeat: 3,
+                    note: '٣ مرات'
+                },
+                {
+                    text: 'اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً.',
+                    repeat: 1,
+                    note: 'بعد السلام من الفجر'
+                }
+            ],
+            evening: [
+                {
+                    text: 'أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',
+                    repeat: 1,
+                    note: 'مرة واحدة'
+                },
+                {
+                    text: 'اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.',
+                    repeat: 1,
+                    note: 'مرة واحدة'
+                },
+                {
+                    text: 'أعوذ بكلمات الله التامات من شر ما خلق.',
+                    repeat: 3,
+                    note: '٣ مرات'
+                },
+                {
+                    text: 'بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.',
+                    repeat: 3,
+                    note: '٣ مرات'
+                },
+                {
+                    text: 'اللهم صل وسلم على نبينا محمد.',
+                    repeat: 10,
+                    note: '١٠ مرات'
+                },
+                {
+                    text: 'سبحان الله وبحمده.',
+                    repeat: 100,
+                    note: '١٠٠ مرة'
+                }
+            ]
+        };
+
+        let currentTab = 'morning';
+        let adhkarProgress = JSON.parse(localStorage.getItem('zaynab_adhkar_progress')) || {};
+
+        let count = 0;
+        let total = parseInt(localStorage.getItem('zaynab_sadaka_total_count')) || 0;
+        document.getElementById('totalCounter').innerText = total;
+
+        function incrementCounter() {
+            count++;
+            total++;
+            document.getElementById('counter').innerText = count;
+            document.getElementById('totalCounter').innerText = total;
+            localStorage.setItem('zaynab_sadaka_total_count', total);
+            if (navigator.vibrate) navigator.vibrate(25);
+        }
+
+        function resetCounter() {
+            count = 0;
+            document.getElementById('counter').innerText = 0;
+        }
+
+        function changeZekr() {
+            count = 0;
+            document.getElementById('counter').innerText = 0;
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.getElementById('tabMorning').classList.toggle('active', tab === 'morning');
+            document.getElementById('tabEvening').classList.toggle('active', tab === 'evening');
+            renderAdhkar();
+        }
+
+        function renderAdhkar() {
+            const container = document.getElementById('adhkarContainer');
+            const list = ADHKAR[currentTab];
+            container.innerHTML = '';
+
+            list.forEach((item, idx) => {
+                const key = `${currentTab}_${idx}`;
+                const doneCount = adhkarProgress[key] || 0;
+                const isDone = doneCount >= item.repeat;
+
+                const div = document.createElement('div');
+                div.className = 'zekr-item';
+                div.innerHTML = `
+                    <div class="zekr-text">${item.text}</div>
+                    <div class="zekr-footer">
+                        <span>${item.note} — المتبقي: ${Math.max(0, item.repeat - doneCount)}</span>
+                        <div class="zekr-controls">
+                            <button class="btn-small ${isDone ? 'done' : ''}" onclick="countAdhkar('${key}', ${item.repeat})">
+                                ${isDone ? 'اكتمل ✓' : 'تسبيح (' + doneCount + '/' + item.repeat + ')'}
+                            </button>
+                            <button class="btn-small" onclick="copyRaw(this, ${JSON.stringify(item.text)})">نسخ</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function countAdhkar(key, target) {
+            const current = adhkarProgress[key] || 0;
+            if (current < target) {
+                adhkarProgress[key] = current + 1;
+                localStorage.setItem('zaynab_adhkar_progress', JSON.stringify(adhkarProgress));
+                renderAdhkar();
+            }
+        }
+
+        function copyRaw(btn, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const orig = btn.innerText;
+                btn.innerText = 'تم النسخ ✓';
+                setTimeout(() => { btn.innerText = orig; }, 1400);
+            });
+        }
+
+        const DEFAULT_DUAS = [
+            { sender: 'إهداء الصفحة', text: 'اللهم اغفر لزينب الطيب وارحمها، واجعل قبرها روضة من رياض الجنة.' }
+        ];
+
+        function getDuas() {
+            const saved = JSON.parse(localStorage.getItem('zaynab_duas_list'));
+            return Array.isArray(saved) && saved.length ? saved : DEFAULT_DUAS;
+        }
+
+        function renderDuas() {
+            const listEl = document.getElementById('duaList');
+            const duas = getDuas();
+            listEl.innerHTML = duas.map(d => `
+                <div class="dua-entry">
+                    <div class="dua-entry-meta">دعاء لزينب الطيب — ${escapeHtml(d.sender || 'فاعل خير')}</div>
+                    <div>${escapeHtml(d.text)}</div>
+                </div>
+            `).join('');
+        }
+
+        function addDua(e) {
+            e.preventDefault();
+            const sender = document.getElementById('duaSender').value.trim();
+            const text = document.getElementById('duaText').value.trim();
+            if (!text) return;
+
+            const duas = getDuas();
+            duas.unshift({ sender: sender || 'فاعل خير', text });
+            localStorage.setItem('zaynab_duas_list', JSON.stringify(duas.slice(0, 50)));
+
+            document.getElementById('duaText').value = '';
+            renderDuas();
+        }
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function sharePage() {
+            const shareData = {
+                title: 'صدقة جارية - زينب الطيب',
+                text: 'صدقة جارية وأذكار الصباح والمساء وطلب دعاء للمتوفية زينب الطيب، رحمها الله وغفر لها.',
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                navigator.share(shareData).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    alert('تم نسخ رابط الصفحة لمشاركته.');
+                });
+            }
+        }
+
+        renderAdhkar();
+        renderDuas();
+    </script>
+</body>
+</html>
